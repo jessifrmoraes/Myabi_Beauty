@@ -1,8 +1,5 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none; }
 
 body {
     min-height: 100vh;
@@ -19,23 +16,13 @@ header {
     align-items: center;
     gap: 15px;
     padding: 12px 40px;
-    background-color: #3E2A1F;
+    background: #3E2A1F;
     border-bottom: 1px solid #8C6A53;
 }
 
-.logo {
-    display: block;
-    height: 50px;
-    color: #DCC6B3;
-    font-family: "Cormorant Garamond", serif;
-    font-size: 28px;
-}
+.logo { height: 50px; color: #DCC6B3; }
 
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-}
+nav { display: flex; flex-wrap: wrap; gap: 30px; }
 
 nav a {
     color: #F8F5EF;
@@ -44,80 +31,62 @@ nav a {
     letter-spacing: 3px;
     font-size: 13px;
     padding-bottom: 6px;
-    border-bottom: 1px solid transparent;
 }
 
-nav a:hover,
-nav .ativo {
+nav a:hover, nav .ativo {
     color: #D4AF93;
-    border-bottom-color: #D4AF93;
+    border-bottom: 1px solid #D4AF93;
 }
 
-main {
-    max-width: 970px;
-    margin: 0 auto;
-    padding: 50px 20px;
-}
+main { max-width: 970px; margin: 0 auto; padding: 50px 20px; }
 
-h1, h3 {
-    font-family: "Cormorant Garamond", serif;
-    font-weight: 500;
-}
-
-h1 {
-    font-size: 44px;
-}
-
-h3 {
-    font-size: 26px;
-    color: #F8F5EF;
-}
-
-.subtitulo {
-    margin-bottom: 30px;
-}
+h1, h2, h3 { font-family: "Cormorant Garamond", serif; font-weight: 500; }
+h1 { font-size: 44px; }
+h2 { font-size: 30px; margin-top: 50px; }
+h3 { font-size: 24px; color: #F8F5EF; }
 
 #lista-produtos {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 24px;
+    margin-top: 20px;
 }
 
-.card {
-    padding: 25px;
-    background-color: rgba(62, 42, 31, 0.5);
+.card, #mensagem {
+    background: rgba(62, 42, 31, 0.5);
     border: 1px solid #8C6A53;
     border-radius: 20px;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    padding: 20px;
 }
 
-.card img {
+#mensagem { margin-top: 20px; text-align: center; }
+#mensagem a { color: #D4AF93; }
+
+.card img, .sem-imagem {
     width: 100%;
     height: 200px;
     object-fit: contain;
+    background: #F7E9E6;
+    color: #3E2A1F;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 12px;
 }
 
-.categoria {
-    display: block;
-    margin-top: 15px;
-    font-size: 13px;
-    letter-spacing: 1px;
-}
+.categoria { font-size: 13px; letter-spacing: 1px; }
 
-.preco {
-    margin: 8px 0 18px;
-    font-size: 18px;
+.linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
 }
 
 .botao {
-    display: inline-block;
-    padding: 13px 28px;
-    background: linear-gradient(135deg, #E6C7AE, #D4AF93);
+    background: #D4AF93;
     color: #3E2A1F;
+    padding: 10px 20px;
     border-radius: 30px;
     text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-size: 12px;
     font-weight: 500;
 }
