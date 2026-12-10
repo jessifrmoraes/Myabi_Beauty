@@ -1,19 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Myabi Beauty - Início</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap">
     <link rel="stylesheet" href="inicio/inicio.css">
 </head>
 <body>
 
     <header>
-        <div class="logo">
-            <span>MB</span>
-            <h1>Myabi Beauty</h1>
-        </div>
+        <a href="index.html">
+            <img src="imagens/logo.png" alt="Myabi Beauty" class="logo">
+        </a>
 
         <nav>
             <a href="index.html" class="ativo">Início</a>
@@ -24,23 +23,13 @@
     </header>
 
     <main>
-        <section class="banner">
-            <h2>Realce a sua beleza</h2>
-            <p>Maquiagens e cosméticos para o seu dia a dia.</p>
-        </section>
+        <h1>Todos os produtos</h1>
+        <p class="subtitulo">Maquiagens e cosméticos para realçar a sua beleza.</p>
 
-        <section>
-            <h2>Todos os produtos</h2>
+        <p id="mensagem" hidden>Nenhum produto cadastrado ainda.</p>
 
-            <p id="mensagem" hidden>Nenhum produto cadastrado ainda.</p>
-
-            <div id="lista-produtos"></div>
-        </section>
+        <div id="lista-produtos"></div>
     </main>
-
-    <footer>
-        <p>Myabi Beauty - Maquiagem e cosméticos</p>
-    </footer>
 
     <script src="inicio/inicio.js"></script>
 </body>

@@ -5,92 +5,90 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: #F8F5EF;
-    color: #3E2A1F;
+    min-height: 100vh;
+    font-family: "Jost", Arial, sans-serif;
+    font-weight: 300;
+    background: linear-gradient(160deg, #3E2A1F, #6B4A36);
+    color: #DCC6B3;
 }
 
-/* Cabeçalho */
 header {
-    background-color: #3E2A1F;
-    color: #F8F5EF;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    padding: 20px 40px;
+    padding: 12px 40px;
+    background-color: #3E2A1F;
+    border-bottom: 1px solid #8C6A53;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.logo span {
-    background-color: #D4AF93;
-    color: #3E2A1F;
-    border-radius: 50%;
-    width: 45px;
-    height: 45px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
+    display: block;
+    height: 50px;
+    color: #DCC6B3;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
 }
 
 nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 30px;
 }
 
 nav a {
     color: #F8F5EF;
     text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid transparent;
 }
 
 nav a:hover,
 nav .ativo {
     color: #D4AF93;
-    border-bottom: 2px solid #D4AF93;
+    border-bottom-color: #D4AF93;
 }
 
-/* Conteúdo */
 main {
-    max-width: 1100px;
-    min-height: 70vh;
+    max-width: 970px;
     margin: 0 auto;
-    padding: 30px 20px;
+    padding: 50px 20px;
 }
 
-.banner {
-    background-color: #DCC6B3;
-    text-align: center;
-    padding: 50px 20px;
-    border-radius: 15px;
+h1, h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: 44px;
+}
+
+h3 {
+    font-size: 26px;
+    color: #F8F5EF;
+}
+
+.subtitulo {
     margin-bottom: 30px;
 }
 
-main h2 {
-    margin-bottom: 15px;
-}
-
-/* Produtos */
 #lista-produtos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
 }
 
 .card {
-    background-color: #F7E9E6;
-    border: 1px solid #DCC6B3;
-    border-radius: 10px;
-    width: 240px;
-    padding: 15px;
-    text-align: center;
+    padding: 25px;
+    background-color: rgba(62, 42, 31, 0.5);
+    border: 1px solid #8C6A53;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
 }
 
 .card img {
@@ -100,36 +98,26 @@ main h2 {
 }
 
 .categoria {
-    display: inline-block;
-    background-color: #C98E8E;
-    border-radius: 20px;
-    padding: 3px 12px;
-    margin: 10px 0;
+    display: block;
+    margin-top: 15px;
     font-size: 13px;
+    letter-spacing: 1px;
 }
 
 .preco {
+    margin: 8px 0 18px;
     font-size: 18px;
-    font-weight: bold;
-    margin: 10px 0;
 }
 
 .botao {
-    display: block;
-    background-color: #8C6A53;
-    color: white;
+    display: inline-block;
+    padding: 13px 28px;
+    background: linear-gradient(135deg, #E6C7AE, #D4AF93);
+    color: #3E2A1F;
+    border-radius: 30px;
     text-decoration: none;
-    padding: 10px;
-    border-radius: 5px;
-}
-
-.botao:hover {
-    background-color: #3E2A1F;
-}
-
-footer {
-    background-color: #3E2A1F;
-    color: #F8F5EF;
-    text-align: center;
-    padding: 20px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 500;
 }
