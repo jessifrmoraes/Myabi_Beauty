@@ -41,6 +41,7 @@
       <h2>Criar cadastro</h2>
 
       <form name="formCadastro" onsubmit="return cadastrar();">
+
         <div class="campo">
           <label for="nomeCad">Nome</label>
           <input type="text" id="nomeCad" name="nome" placeholder="Ana Oliveira">
@@ -51,19 +52,13 @@
           <input type="text" id="emailCad" name="email" placeholder="ana@email.com">
         </div>
 
-        <div class="campo">
-          <label for="senhaCad">Senha</label>
-          <input type="password" id="senhaCad" name="senha" placeholder="Senha demonstrativa">
-          <label class="ver-senha">
-            <input type="checkbox" id="verSenhaCad" onclick="mostrarSenhaCadastro()"> Mostrar senha
-          </label>
-        </div>
-
         <button type="submit" class="botao">Cadastrar</button>
+
         <p class="mensagem" id="msgCadastro"></p>
+
       </form>
 
-      <p class="nota">Acesso demonstrativo: use a senha fictícia <strong>teste123</strong>. Não utilize senhas reais.</p>
+      <p class="nota">Cadastre seu nome e e-mail para acessar a demonstração.</p>
       <p class="nota nota-sem-linha" id="resumoCadastros"></p>
     </div>
 
@@ -74,6 +69,7 @@
         <h2>Acessar</h2>
 
         <form name="formLogin" onsubmit="return entrar();">
+
           <div class="campo">
             <label for="emailLogin">E-mail cadastrado</label>
             <input type="text" id="emailLogin" name="email" placeholder="ana@email.com">
@@ -82,22 +78,31 @@
           <div class="campo">
             <label for="senhaLogin">Senha</label>
             <input type="password" id="senhaLogin" name="senha" placeholder="Senha demonstrativa">
+
             <label class="ver-senha">
               <input type="checkbox" id="verSenhaLogin" onclick="mostrarSenhaAcesso()"> Mostrar senha
             </label>
           </div>
 
           <button type="submit" class="botao">Entrar</button>
+
           <p class="mensagem" id="msgLogin"></p>
+
         </form>
 
         <p class="nota">Acesso demonstrativo; use uma senha fictícia (<strong>teste123</strong>).</p>
       </div>
 
+      <!-- ÁREA EXIBIDA APÓS O LOGIN -->
       <div id="areaLogado">
         <h2>Acesso realizado</h2>
-        <p class="boas-vindas-nome">Olá, <span id="nomeLogado"></span></p>
+
+        <p class="boas-vindas-nome">
+          Olá, <span id="nomeLogado"></span>
+        </p>
+
         <p class="boas-vindas-email" id="emailLogado"></p>
+
         <p>Você já pode explorar os produtos e montar seu carrinho.</p>
 
         <div class="acoes">
@@ -115,5 +120,6 @@
   </footer>
 
   <script src="cadastro-acesso.js"></script>
+
 </body>
 </html>
