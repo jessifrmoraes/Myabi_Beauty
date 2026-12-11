@@ -1,3 +1,4 @@
+/* MYABI BEAUTY - CARRINHO */
 
 body {
     font-family: Arial, sans-serif;
@@ -5,6 +6,8 @@ body {
     background-color: #f5f7f6;
     color: #333;
 }
+
+/* Cabeçalho */
 
 header {
     background-color: white;
@@ -29,13 +32,22 @@ nav a:hover {
     color: #236b58;
 }
 
+/* Conteúdo principal */
+
 main {
     padding: 30px 40px;
 }
 
-main h2 {
+.titulo-pagina h2 {
     margin-bottom: 5px;
+    color: #236b58;
 }
+
+.titulo-pagina p {
+    color: #666;
+}
+
+/* Organização do carrinho */
 
 .conteudo {
     display: flex;
@@ -50,6 +62,14 @@ main h2 {
     border-radius: 8px;
     flex: 2;
 }
+
+.lista-carrinho h3,
+.resumo h3 {
+    margin-top: 0;
+    color: #236b58;
+}
+
+/* Produtos */
 
 .item-carrinho {
     display: flex;
@@ -69,8 +89,9 @@ main h2 {
     flex: 1;
 }
 
-.item-info h3 {
+.item-info h4 {
     margin: 0 0 8px;
+    color: #333;
 }
 
 .item-info p {
@@ -79,7 +100,10 @@ main h2 {
 
 .subtotal {
     font-weight: bold;
+    color: #236b58;
 }
+
+/* Botão remover */
 
 .botao-remover {
     background-color: #f8e5e2;
@@ -90,6 +114,25 @@ main h2 {
     border-radius: 5px;
 }
 
+.botao-remover:hover {
+    background-color: #efd1cc;
+}
+
+/* Carrinho vazio */
+
+.carrinho-vazio {
+    text-align: center;
+    padding: 35px 15px;
+    color: #777;
+}
+
+.carrinho-vazio h4 {
+    color: #236b58;
+    font-size: 18px;
+}
+
+/* Resumo da compra */
+
 .resumo {
     background-color: white;
     padding: 20px;
@@ -97,22 +140,29 @@ main h2 {
     flex: 1;
 }
 
-.resumo p {
+.informacao-resumo {
     display: flex;
     justify-content: space-between;
+    margin: 15px 0;
 }
 
-main > a {
-    display: inline-block;
-    margin-top: 25px;
+.total {
+    font-size: 18px;
     color: #236b58;
-    text-decoration: none;
 }
+
+/* Responsividade */
 
 @media (max-width: 650px) {
+
     header {
         flex-direction: column;
         gap: 15px;
+        padding: 20px;
+    }
+
+    nav a {
+        margin: 0 8px;
     }
 
     main {
@@ -132,4 +182,5 @@ main > a {
     .item-carrinho {
         flex-wrap: wrap;
     }
+
 }

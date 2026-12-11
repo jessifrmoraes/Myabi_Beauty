@@ -1,130 +1,171 @@
+/* ==========================================================
+   MYABI - carrinho de compras
+   Armazena os produtos no localStorage.
+   ========================================================== */
 
 "use strict";
 
-// Chave utilizada para guardar o carrinho
-const CHAVE_CARRINHO = "myabi_carrinho";
+(function () {
 
-// Recupera os produtos salvos
-function lerCarrinho() {
-    try {
-        const dados = localStorage.getItem(CHAVE_CARRINHO);
+    const CHAVE_CARRINHO = "myabi_carrinho";
 
-        if (!dados) {
+    const listaCarrinho = document.getElementById("itens-carrinho");
+    const totalUnidades = document.getElementById("total-unidades");
+    const totalPreco = document.getElementById("total-preco");
+
+    // ---------- localStorage ----------
+
+    function lerCarrinho() {
+        try {
+            const bruto = localStorage.getItem(CHAVE_CARRINHO);
+
+            if (!bruto) return [];
+
+            const dados = JSON.parse(bruto);
+
+            return Array.isArray(dados) ? dados : [];
+
+        } catch (erro) {
             return [];
         }
-
-        const produtos = JSON.parse(dados);
-
-        return Array.isArray(produtos) ? produtos : [];
-
-    } catch (erro) {
-        return [];
     }
-}
 
-// Salva os produtos no navegador
-function salvarCarrinho(carrinho) {
-    localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
-}
+    function salvarCarrinho(lista) {
+        localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(lista));
+    }
 
-// Mostra os produtos na tela
-function mostrarCarrinho() {
+    // ---------- formatação ----------
 
-    const carrinho = lerCarrinho();
+    function formatarPreco(valor) {
+        return Number(valor).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+    }
 
-    const lista = document.getElementById("itens-carrinho");
+    // ---------- exibição dos produtos ----------
 
-    let totalUnidades = 0;
-    let totalPreco = 0;
+    function mostrarCarrinho() {
 
-    lista.textContent = "";
+        const produtos = lerCarrinho();
 
-    if (carrinho.length === 0) {
+        listaCarrinho.textContent = "";
 
-        lista.textContent = "Seu carrinho está vazio.";
+        let unidades = 0;
+        let total = 0;
 
-    } else {
+        if (produtos.length === 0) {
 
-        for (let i = 0; i < carrinho.length; i++) {
+            const mensagem = document.createElement("div");
+            mensagem.className = "carrinho-vazio";
 
-            const produto = carrinho[i];
+            const titulo = document.createElement("h4");
+            titulo.textContent = "Seu carrinho está vazio.";
 
-            const subtotal = Number(produto.preco) * Number(produto.quantidade);
+            const texto = document.createElement("p");
+            texto.textContent = "Os produtos escolhidos aparecerão aqui.";
 
-            totalUnidades += Number(produto.quantidade);
-            totalPreco += subtotal;
+            mensagem.appendChild(titulo);
+            mensagem.appendChild(texto);
 
-            const item = document.createElement("div");
-            item.className = "item-carrinho";
+            listaCarrinho.appendChild(mensagem);
 
-            const imagem = document.createElement("img");
-            imagem.src = produto.imagem || "../imagens/logo-myabi.png";
-            imagem.alt = produto.nome;
+        } else {
 
-            imagem.onerror = function () {
-                this.onerror = null;
-                this.src = "../imagens/logo-myabi.png";
-            };
+            produtos.forEach(function (produto, indice) {
 
-            const informacoes = document.createElement("div");
-            informacoes.className = "item-info";
+                const quantidade = Number(produto.quantidade);
+                const preco = Number(produto.preco);
 
-            const nome = document.createElement("h3");
-            nome.textContent = produto.nome;
+                if (
+                    !Number.isFinite(quantidade) ||
+                    !Number.isFinite(preco) ||
+                    quantidade <= 0 ||
+                    preco < 0
+                ) {
+                    return;
+                }
 
-            const preco = document.createElement("p");
-            preco.textContent =
-                "R$ " + Number(produto.preco).toFixed(2) + " / unidade";
+                const subtotal = preco * quantidade;
 
-            const quantidade = document.createElement("p");
-            quantidade.textContent =
-                "Quantidade: " + produto.quantidade;
+                unidades += quantidade;
+                total += subtotal;
 
-            const valorSubtotal = document.createElement("p");
-            valorSubtotal.className = "subtotal";
-            valorSubtotal.textContent =
-                "Subtotal: R$ " + subtotal.toFixed(2);
+                // Caixa do produto
+                const item = document.createElement("div");
+                item.className = "item-carrinho";
 
-            const botao = document.createElement("button");
-            botao.textContent = "Remover";
-            botao.className = "botao-remover";
+                // Imagem
+                const imagem = document.createElement("img");
 
-            botao.onclick = function () {
-                removerProduto(i);
-            };
+                imagem.src = produto.imagem || "../imagens/logo-myabi.png";
+                imagem.alt = produto.nome || "Produto Myabi Beauty";
 
-            informacoes.appendChild(nome);
-            informacoes.appendChild(preco);
-            informacoes.appendChild(quantidade);
-            informacoes.appendChild(valorSubtotal);
+                // Informações
+                const informacoes = document.createElement("div");
+                informacoes.className = "item-info";
 
-            item.appendChild(imagem);
-            item.appendChild(informacoes);
-            item.appendChild(botao);
+                const nome = document.createElement("h4");
+                nome.textContent = produto.nome || "Produto";
 
-            lista.appendChild(item);
+                const precoUnitario = document.createElement("p");
+                precoUnitario.textContent =
+                    "Preço: " + formatarPreco(preco);
+
+                const quantidadeProduto = document.createElement("p");
+                quantidadeProduto.textContent =
+                    "Quantidade: " + quantidade;
+
+                const subtotalProduto = document.createElement("p");
+                subtotalProduto.className = "subtotal";
+                subtotalProduto.textContent =
+                    "Subtotal: " + formatarPreco(subtotal);
+
+                // Botão remover
+                const botaoRemover = document.createElement("button");
+                botaoRemover.className = "botao-remover";
+                botaoRemover.textContent = "Remover";
+                botaoRemover.type = "button";
+
+                botaoRemover.addEventListener("click", function () {
+                    removerProduto(indice);
+                });
+
+                informacoes.appendChild(nome);
+                informacoes.appendChild(precoUnitario);
+                informacoes.appendChild(quantidadeProduto);
+                informacoes.appendChild(subtotalProduto);
+
+                item.appendChild(imagem);
+                item.appendChild(informacoes);
+                item.appendChild(botaoRemover);
+
+                listaCarrinho.appendChild(item);
+
+            });
+
         }
+
+        // Atualiza o resumo da compra
+        totalUnidades.textContent = unidades;
+        totalPreco.textContent = formatarPreco(total);
     }
 
-    // Atualiza os totais
-    document.getElementById("total-unidades").textContent =
-        totalUnidades;
+    // ---------- remoção de produtos ----------
 
-    document.getElementById("total-preco").textContent =
-        "R$ " + totalPreco.toFixed(2);
-}
+    function removerProduto(indice) {
 
-// Remove um produto do carrinho
-function removerProduto(indice) {
+        const produtos = lerCarrinho();
 
-    const carrinho = lerCarrinho();
+        produtos.splice(indice, 1);
 
-    carrinho.splice(indice, 1);
+        salvarCarrinho(produtos);
 
-    salvarCarrinho(carrinho);
+        mostrarCarrinho();
+    }
+
+    // ---------- inicialização ----------
 
     mostrarCarrinho();
-}
 
-// Executa quando a página abre
-mostrarCarrinho();
+})();
