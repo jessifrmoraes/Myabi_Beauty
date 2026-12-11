@@ -1,171 +1,146 @@
-/* ==========================================================
-   MYABI - carrinho de compras
-   Armazena os produtos no localStorage.
-   ========================================================== */
+const CHAVE_CARRINHO = "myabi_carrinho";
+const CHAVE_PRODUTOS = "myabi_produtos";
 
-"use strict";
+const listaCarrinho = document.getElementById("lista-carrinho");
+const resumoCarrinho = document.getElementById("resumo-carrinho");
+const mensagemVazio = document.getElementById("mensagem");
+const subtotalEl = document.getElementById("subtotal");
+const freteEl = document.getElementById("frete");
+const totalEl = document.getElementById("total");
+const btnFinalizar = document.getElementById("btn-finalizar");
+const statusPedido = document.getElementById("status-pedido");
 
-(function () {
+function criar(tag, classe, texto) {
+    const elemento = document.createElement(tag);
+    if (classe) elemento.className = classe;
+    if (texto !== undefined) elemento.textContent = texto;
+    return elemento;
+}
 
-    const CHAVE_CARRINHO = "myabi_carrinho";
+function formatarMoeda(valor) {
+    return (Number(valor) || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+}
 
-    const listaCarrinho = document.getElementById("itens-carrinho");
-    const totalUnidades = document.getElementById("total-unidades");
-    const totalPreco = document.getElementById("total-preco");
+function lerCarrinho() {
+    try {
+        return JSON.parse(localStorage.getItem(CHAVE_CARRINHO)) || [];
+    } catch {
+        return [];
+    }
+}
 
-    // ---------- localStorage ----------
+function salvarCarrinho(itens) {
+    localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens));
+}
 
-    function lerCarrinho() {
-        try {
-            const bruto = localStorage.getItem(CHAVE_CARRINHO);
+function alterarQuantidade(index, delta) {
+    const itens = lerCarrinho();
+    if (!itens[index]) return;
 
-            if (!bruto) return [];
+    const qtdAtual = Number(itens[index].quantidade) || 1;
+    const novaQtd = qtdAtual + delta;
 
-            const dados = JSON.parse(bruto);
-
-            return Array.isArray(dados) ? dados : [];
-
-        } catch (erro) {
-            return [];
-        }
+    if (novaQtd <= 0) {
+        itens.splice(index, 1);
+    } else {
+        itens[index].quantidade = novaQtd;
     }
 
-    function salvarCarrinho(lista) {
-        localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(lista));
+    salvarCarrinho(itens);
+    renderizar();
+}
+
+function removerItem(index) {
+    const itens = lerCarrinho();
+    itens.splice(index, 1);
+    salvarCarrinho(itens);
+    renderizar();
+}
+
+function criarItemCard(item, index) {
+    const card = criar("div", "card item-carrinho", "");
+
+    const info = criar("div", "item-info", "");
+    const titulo = criar("h3", "", item.nome || "Produto sem nome");
+    const categoria = item.categoria ? criar("span", "categoria", item.categoria) : null;
+    const precoUnitario = criar(
+        "p",
+        "",
+        `${formatarMoeda(item.preco)} cada`
+    );
+
+    if (categoria) info.append(categoria);
+    info.append(titulo, precoUnitario);
+
+    const controles = criar("div", "item-controles", "");
+    const btnMenos = criar("button", "btn-qtd", "-");
+    btnMenos.type = "button";
+    btnMenos.addEventListener("click", () => alterarQuantidade(index, -1));
+
+    const qtdTexto = criar("span", "", String(Number(item.quantidade) || 1));
+
+    const btnMais = criar("button", "btn-qtd", "+");
+    btnMais.type = "button";
+    btnMais.addEventListener("click", () => alterarQuantidade(index, 1));
+
+    const subtotalItem = criar(
+        "strong",
+        "",
+        formatarMoeda((Number(item.preco) || 0) * (Number(item.quantidade) || 1))
+    );
+
+    const btnRemover = criar("button", "btn-remover", "Remover");
+    btnRemover.type = "button";
+    btnRemover.addEventListener("click", () => removerItem(index));
+
+    controles.append(btnMenos, qtdTexto, btnMais, subtotalItem, btnRemover);
+    card.append(info, controles);
+
+    return card;
+}
+
+function renderizar() {
+    const itens = lerCarrinho();
+    listaCarrinho.innerHTML = "";
+
+    const temItens = itens.length > 0;
+    mensagemVazio.hidden = temItens;
+    resumoCarrinho.hidden = !temItens;
+
+    if (!temItens) {
+        subtotalEl.textContent = formatarMoeda(0);
+        freteEl.textContent = formatarMoeda(0);
+        totalEl.textContent = formatarMoeda(0);
+        return;
     }
 
-    // ---------- formatação ----------
+    let subtotal = 0;
 
-    function formatarPreco(valor) {
-        return Number(valor).toLocaleString("pt-BR", {
-            style: "currency",
-            currency: "BRL"
-        });
-    }
+    itens.forEach((item, index) => {
+        const preco = Number(item.preco) || 0;
+        const qtd = Number(item.quantidade) || 1;
+        subtotal += preco * qtd;
+        listaCarrinho.appendChild(criarItemCard(item, index));
+    });
 
-    // ---------- exibição dos produtos ----------
+    const frete = subtotal > 0 ? 15 : 0;
+    const total = subtotal + frete;
 
-    function mostrarCarrinho() {
+    subtotalEl.textContent = formatarMoeda(subtotal);
+    freteEl.textContent = formatarMoeda(frete);
+    totalEl.textContent = formatarMoeda(total);
+}
 
-        const produtos = lerCarrinho();
+btnFinalizar.addEventListener("click", () => {
+    const itens = lerCarrinho();
+    if (itens.length === 0) return;
 
-        listaCarrinho.textContent = "";
+    salvarCarrinho([]);
+    renderizar();
+    statusPedido.textContent = "Compra finalizada com sucesso!";
+});
 
-        let unidades = 0;
-        let total = 0;
-
-        if (produtos.length === 0) {
-
-            const mensagem = document.createElement("div");
-            mensagem.className = "carrinho-vazio";
-
-            const titulo = document.createElement("h4");
-            titulo.textContent = "Seu carrinho está vazio.";
-
-            const texto = document.createElement("p");
-            texto.textContent = "Os produtos escolhidos aparecerão aqui.";
-
-            mensagem.appendChild(titulo);
-            mensagem.appendChild(texto);
-
-            listaCarrinho.appendChild(mensagem);
-
-        } else {
-
-            produtos.forEach(function (produto, indice) {
-
-                const quantidade = Number(produto.quantidade);
-                const preco = Number(produto.preco);
-
-                if (
-                    !Number.isFinite(quantidade) ||
-                    !Number.isFinite(preco) ||
-                    quantidade <= 0 ||
-                    preco < 0
-                ) {
-                    return;
-                }
-
-                const subtotal = preco * quantidade;
-
-                unidades += quantidade;
-                total += subtotal;
-
-                // Caixa do produto
-                const item = document.createElement("div");
-                item.className = "item-carrinho";
-
-                // Imagem
-                const imagem = document.createElement("img");
-
-                imagem.src = produto.imagem || "../imagens/logo-myabi.png";
-                imagem.alt = produto.nome || "Produto Myabi Beauty";
-
-                // Informações
-                const informacoes = document.createElement("div");
-                informacoes.className = "item-info";
-
-                const nome = document.createElement("h4");
-                nome.textContent = produto.nome || "Produto";
-
-                const precoUnitario = document.createElement("p");
-                precoUnitario.textContent =
-                    "Preço: " + formatarPreco(preco);
-
-                const quantidadeProduto = document.createElement("p");
-                quantidadeProduto.textContent =
-                    "Quantidade: " + quantidade;
-
-                const subtotalProduto = document.createElement("p");
-                subtotalProduto.className = "subtotal";
-                subtotalProduto.textContent =
-                    "Subtotal: " + formatarPreco(subtotal);
-
-                // Botão remover
-                const botaoRemover = document.createElement("button");
-                botaoRemover.className = "botao-remover";
-                botaoRemover.textContent = "Remover";
-                botaoRemover.type = "button";
-
-                botaoRemover.addEventListener("click", function () {
-                    removerProduto(indice);
-                });
-
-                informacoes.appendChild(nome);
-                informacoes.appendChild(precoUnitario);
-                informacoes.appendChild(quantidadeProduto);
-                informacoes.appendChild(subtotalProduto);
-
-                item.appendChild(imagem);
-                item.appendChild(informacoes);
-                item.appendChild(botaoRemover);
-
-                listaCarrinho.appendChild(item);
-
-            });
-
-        }
-
-        // Atualiza o resumo da compra
-        totalUnidades.textContent = unidades;
-        totalPreco.textContent = formatarPreco(total);
-    }
-
-    // ---------- remoção de produtos ----------
-
-    function removerProduto(indice) {
-
-        const produtos = lerCarrinho();
-
-        produtos.splice(indice, 1);
-
-        salvarCarrinho(produtos);
-
-        mostrarCarrinho();
-    }
-
-    // ---------- inicialização ----------
-
-    mostrarCarrinho();
-
-})();
+renderizar();

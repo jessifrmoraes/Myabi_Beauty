@@ -1,58 +1,51 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Carrinho - Myabi Beauty</title>
-    <link rel="stylesheet" href="carrinho.css">
+    <title>Myabi Beauty - Carrinho</title>
+    <link rel="stylesheet" href="./carrinho.css">
 </head>
 <body>
-
     <header>
-        <h1>Myabi Beauty</h1>
-
+        <a href="../index.html">
+            <img src="../imagens/logo-myabi-topo.png" alt="Myabi Beauty" class="logo">
+        </a>
         <nav>
-            <a href="../../index.html">Início</a>
-            <a href="../cadastro-acesso.html">Minha conta</a>
-            <a href="carrinho.html">Carrinho</a>
+            <a href="../index.html">Início</a>
+            <a href="../cadastro-acesso/cadastro-acesso.html">Cadastro / Acesso</a>
+            <a href="./carrinho.html" class="ativo">Carrinho</a>
+            <a href="../produtos/produtos.html">Produtos</a>
         </nav>
     </header>
 
     <main>
-        <section class="titulo-pagina">
-            <h2>Meu carrinho</h2>
-            <p>Confira os produtos que você escolheu.</p>
-        </section>
+        <h1>Seu carrinho</h1>
+        <p>Revise os itens escolhidos antes de finalizar.</p>
 
-        <section class="conteudo">
+        <h2>Itens selecionados</h2>
+        <p id="mensagem" hidden>Seu carrinho está vazio no momento.</p>
+        <div id="lista-carrinho"></div>
 
-            <div class="lista-carrinho">
-                <h3>Seus produtos</h3>
-
-                <div id="itens-carrinho">
-                    <!-- Os produtos serão exibidos pelo JavaScript -->
-                </div>
+        <section id="resumo-carrinho" hidden>
+            <h2>Resumo do pedido</h2>
+            <div class="linha-resumo">
+                <span>Subtotal</span>
+                <strong id="subtotal">R$ 0,00</strong>
             </div>
-
-            <aside class="resumo">
-                <h3>Resumo da compra</h3>
-
-                <div class="informacao-resumo">
-                    <span>Total de unidades:</span>
-                    <strong id="total-unidades">0</strong>
-                </div>
-
-                <hr>
-
-                <div class="informacao-resumo total">
-                    <span>Total:</span>
-                    <strong id="total-preco">R$ 0,00</strong>
-                </div>
-            </aside>
-
+            <div class="linha-resumo">
+                <span>Frete</span>
+                <strong id="frete">R$ 0,00</strong>
+            </div>
+            <div class="linha-resumo total">
+                <span>Total</span>
+                <strong id="total">R$ 0,00</strong>
+            </div>
+            <button type="button" id="btn-finalizar" class="botao">Finalizar compra</button>
+            <p id="status-pedido"></p>
         </section>
     </main>
 
-    <script src="carrinho.js"></script>
+    <script src="./carrinho.js"></script>
 </body>
 </html>

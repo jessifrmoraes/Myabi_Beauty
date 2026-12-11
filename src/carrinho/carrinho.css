@@ -1,186 +1,178 @@
-/* MYABI BEAUTY - CARRINHO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none;
+}
 
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    background-color: #f5f7f6;
-    color: #333;
+    min-height: 100vh;
+    font-family: "Jost", Arial, sans-serif;
+    font-weight: 300;
+    background: linear-gradient(160deg, #3E2A1F, #6B4A36);
+    color: #DCC6B3;
 }
-
-/* Cabeçalho */
 
 header {
-    background-color: white;
-    padding: 20px 40px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
+    padding: 12px 40px;
+    background: #3E2A1F;
+    border-bottom: 1px solid #8C6A53;
 }
 
-header h1 {
-    color: #236b58;
-    font-size: 24px;
+.logo {
+    height: 50px;
+    color: #DCC6B3;
+    display: block;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
 }
 
 nav a {
+    color: #F8F5EF;
     text-decoration: none;
-    color: #555;
-    margin-left: 20px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    padding-bottom: 6px;
 }
 
-nav a:hover {
-    color: #236b58;
+nav a:hover,
+nav .ativo {
+    color: #D4AF93;
+    border-bottom: 1px solid #D4AF93;
 }
-
-/* Conteúdo principal */
 
 main {
-    padding: 30px 40px;
+    max-width: 970px;
+    margin: 0 auto;
+    padding: 50px 20px;
 }
 
-.titulo-pagina h2 {
-    margin-bottom: 5px;
-    color: #236b58;
+h1, h2, h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
 }
 
-.titulo-pagina p {
-    color: #666;
+h1 {
+    font-size: 44px;
+    color: #F8F5EF;
 }
 
-/* Organização do carrinho */
+h2 {
+    font-size: 30px;
+    margin-top: 40px;
+    margin-bottom: 16px;
+    color: #F8F5EF;
+}
 
-.conteudo {
+h3 {
+    font-size: 24px;
+    color: #F8F5EF;
+}
+
+#lista-carrinho {
     display: flex;
-    gap: 20px;
-    margin-top: 25px;
-    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
 }
 
-.lista-carrinho {
-    background-color: white;
+.card,
+#mensagem,
+#resumo-carrinho {
+    background: rgba(62, 42, 31, 0.5);
+    border: 1px solid #8C6A53;
+    border-radius: 20px;
     padding: 20px;
-    border-radius: 8px;
-    flex: 2;
 }
 
-.lista-carrinho h3,
-.resumo h3 {
-    margin-top: 0;
-    color: #236b58;
+#mensagem {
+    margin-top: 20px;
+    text-align: center;
 }
-
-/* Produtos */
 
 .item-carrinho {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    border-bottom: 1px solid #ddd;
-    padding: 15px 0;
-}
-
-.item-carrinho img {
-    width: 80px;
-    height: 80px;
-    object-fit: contain;
-}
-
-.item-info {
-    flex: 1;
-}
-
-.item-info h4 {
-    margin: 0 0 8px;
-    color: #333;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
 .item-info p {
-    margin: 5px 0;
+    margin-top: 4px;
+    color: #DCC6B3;
 }
 
-.subtotal {
-    font-weight: bold;
-    color: #236b58;
+.item-controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-/* Botão remover */
-
-.botao-remover {
-    background-color: #f8e5e2;
-    color: #a34438;
-    border: none;
-    padding: 8px 12px;
+.btn-qtd,
+.btn-remover {
+    background: rgba(62, 42, 31, 0.85);
+    color: #F8F5EF;
+    border: 1px solid #8C6A53;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-family: inherit;
     cursor: pointer;
-    border-radius: 5px;
 }
 
-.botao-remover:hover {
-    background-color: #efd1cc;
+.btn-qtd:hover,
+.btn-remover:hover {
+    border-color: #D4AF93;
+    color: #D4AF93;
 }
 
-/* Carrinho vazio */
-
-.carrinho-vazio {
-    text-align: center;
-    padding: 35px 15px;
-    color: #777;
-}
-
-.carrinho-vazio h4 {
-    color: #236b58;
-    font-size: 18px;
-}
-
-/* Resumo da compra */
-
-.resumo {
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    flex: 1;
-}
-
-.informacao-resumo {
+.linha-resumo {
     display: flex;
     justify-content: space-between;
-    margin: 15px 0;
+    margin-bottom: 12px;
 }
 
-.total {
+.linha-resumo.total {
+    border-top: 1px solid #8C6A53;
+    padding-top: 12px;
+    margin-top: 12px;
+    color: #F8F5EF;
     font-size: 18px;
-    color: #236b58;
 }
 
-/* Responsividade */
+.botao {
+    display: inline-block;
+    margin-top: 16px;
+    background: #D4AF93;
+    color: #3E2A1F;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 15px;
+    cursor: pointer;
+}
 
-@media (max-width: 650px) {
+.botao:hover {
+    opacity: 0.92;
+}
 
-    header {
-        flex-direction: column;
-        gap: 15px;
-        padding: 20px;
-    }
-
-    nav a {
-        margin: 0 8px;
-    }
-
-    main {
-        padding: 20px;
-    }
-
-    .conteudo {
-        flex-direction: column;
-    }
-
-    .lista-carrinho,
-    .resumo {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .item-carrinho {
-        flex-wrap: wrap;
-    }
-
+#status-pedido {
+    margin-top: 12px;
+    color: #D4AF93;
 }
