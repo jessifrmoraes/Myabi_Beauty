@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -21,8 +22,8 @@
     <nav>
       <a href="../index.html">Início</a>
       <a href="cadastro-acesso.html" class="ativo">Cadastro / acesso</a>
-      <a href="../produtos.html">Produtos</a>
-      <a href="../carrinho.html">Carrinho</a>
+      <a href="../produtos/produtos.html">Produtos</a>
+      <a href="../carrinho/carrinho.html">Carrinho</a>
     </nav>
 
     <span id="usuarioMenu"></span>
@@ -35,7 +36,7 @@
       <p>Cadastre-se ou acesse sua conta demonstrativa na Myabi, sua loja de maquiagem.</p>
     </div>
 
-    <!-- CARTÃO 1: CADASTRO (seção CADASTRO do cadastro-acesso.js) -->
+    <!-- CARTÃO 1: CADASTRO -->
     <div class="cartao">
       <h2>Criar cadastro</h2>
 
@@ -66,7 +67,7 @@
       <p class="nota nota-sem-linha" id="resumoCadastros"></p>
     </div>
 
-    <!-- CARTÃO 2: ACESSO (seção ACESSO do cadastro-acesso.js) -->
+    <!-- CARTÃO 2: ACESSO -->
     <div class="cartao">
 
       <div id="areaLogin">
@@ -98,6 +99,7 @@
         <p class="boas-vindas-nome">Olá, <span id="nomeLogado"></span></p>
         <p class="boas-vindas-email" id="emailLogado"></p>
         <p>Você já pode explorar os produtos e montar seu carrinho.</p>
+
         <div class="acoes">
           <a class="botao" href="../index.html">Ver produtos</a>
           <button type="button" class="botao botao-contorno" onclick="sair()">Sair</button>

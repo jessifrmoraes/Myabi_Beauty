@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F8F5EF;
+    color: #3E2A1F;
+}
+
+header {
+    background-color: #3E2A1F;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+}
+
+.logo {
+    width: 180px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-family: 'Jost', sans-serif;
+    color: #F8F5EF;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+nav a:hover,
+nav a.ativo {
+    color: #D4AF93;
+}
+
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+main > p {
+    color: #8C6A53;
+    margin-bottom: 30px;
+}
+
+.area-cadastro {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.formulario,
+.area-previa,
+.area-produtos {
+    background-color: white;
+    border: 1px solid #DCC6B3;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.formulario {
+    flex: 2;
+}
+
+.area-previa {
+    flex: 1;
+    text-align: center;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #DCC6B3;
+    border-radius: 5px;
+    background-color: #F8F5EF;
+    color: #3E2A1F;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #C98E8E;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    background-color: #8C6A53;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 25px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #3E2A1F;
+}
+
+form button {
+    width: 100%;
+}
+
+#previa-imagem {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+#mensagem-imagem {
+    color: #8C6A53;
+    background-color: #F7E9E6;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+#lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card-produto {
+    background-color: #F8F5EF;
+    border: 1px solid #DCC6B3;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.card-produto img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.card-produto h3 {
+    margin-bottom: 10px;
+}
+
+.card-produto p {
+    margin-bottom: 10px;
+    font-size: 14px;
+    overflow-wrap: break-word;
+}
+
+.card-produto button {
+    width: 100%;
+    background-color: #A56F6F;
+    margin-top: 10px;
+}
+
+.card-produto button:hover {
+    background-color: #6B3F46;
+}
+
+#mensagem {
+    margin-top: 15px;
+    text-align: center;
+}
+
+#mensagem-lista {
+    color: #8C6A53;
+    margin-bottom: 15px;
+}
+
+.sucesso {
+    color: #38734D;
+}
+
+.erro {
+    color: #A52A2A;
+}
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .area-cadastro {
+        flex-direction: column;
+    }
+
+    #lista-produtos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+
+    #lista-produtos {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 0 15px;
+    }
+}

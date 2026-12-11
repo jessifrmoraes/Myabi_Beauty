@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myabi Beauty - Detalhe do Produto</title>
+    <link rel="stylesheet" href="detalhe.css">
+</head>
+<body>
+
+    <header>
+        <a href="../index.html">
+            <img src="../imagens/logo-myabi-topo.png" alt="Myabi Beauty" class="logo">
+        </a>
+
+        <nav>
+            <a href="../index.html">Início</a>
+            <a href="../cadastro-acesso/cadastro-acesso.html">Cadastro / Acesso</a>
+            <a href="../carrinho/carrinho.html">Carrinho</a>
+            <a href="../produtos/produtos.html">Produtos</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <a href="../index.html" class="voltar">Voltar para o início</a>
+
+        <section id="detalhe-produto" hidden>
+
+            <div class="area-imagem">
+                <img id="imagem-produto" alt="Imagem do produto">
+                <p id="mensagem-imagem" hidden>Imagem indisponível.</p>
+            </div>
+
+            <div class="informacoes-produto">
+
+                <p id="categoria-produto"></p>
+
+                <h1 id="nome-produto"></h1>
+
+                <p id="descricao-produto"></p>
+
+                <p id="preco-produto"></p>
+
+                <form id="form-compra">
+
+                    <label for="quantidade">Quantidade</label>
+
+                    <input type="number" id="quantidade"
+                           min="1" step="1" value="1" required>
+
+                    <button type="submit">Comprar</button>
+
+                </form>
+
+                <p id="mensagem"></p>
+
+                <a href="../carrinho/carrinho.html"
+                   id="link-carrinho" hidden>
+                    Ir para o carrinho
+                </a>
+
+            </div>
+
+        </section>
+
+        <section id="produto-nao-encontrado" hidden>
+
+            <h1>Produto não encontrado</h1>
+
+            <p>Este produto não está disponível.</p>
+
+            <a href="../index.html">Retornar para o início</a>
+
+        </section>
+
+    </main>
+
+    <script src="detalhe.js"></script>
+
+</body>
+</html>

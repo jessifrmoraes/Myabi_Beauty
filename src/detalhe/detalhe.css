@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F8F5EF;
+    color: #3E2A1F;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+header {
+    background-color: #3E2A1F;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+}
+
+.logo {
+    width: 180px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-family: 'Jost', sans-serif;
+    color: #F8F5EF;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+nav a:hover {
+    color: #D4AF93;
+}
+
+
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.voltar {
+    display: inline-block;
+    color: #8C6A53;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.voltar:hover {
+    text-decoration: underline;
+}
+
+
+#detalhe-produto {
+    display: flex;
+    gap: 40px;
+    background-color: white;
+    border: 1px solid #DCC6B3;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.area-imagem {
+    flex: 1;
+    background-color: #F7E9E6;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#imagem-produto {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+}
+
+#mensagem-imagem {
+    color: #8C6A53;
+    text-align: center;
+}
+
+
+.informacoes-produto {
+    flex: 1;
+    padding: 20px;
+}
+
+#categoria-produto {
+    color: #8C6A53;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+#nome-produto {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 20px;
+    overflow-wrap: break-word;
+}
+
+#descricao-produto {
+    color: #8C6A53;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    overflow-wrap: break-word;
+}
+
+#preco-produto {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#quantidade {
+    width: 100px;
+    padding: 12px;
+    border: 1px solid #DCC6B3;
+    border-radius: 5px;
+    background-color: #F8F5EF;
+    color: #3E2A1F;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+#quantidade:focus {
+    outline: 2px solid #C98E8E;
+}
+
+button {
+    display: block;
+    width: 100%;
+    background-color: #8C6A53;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 15px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #3E2A1F;
+}
+
+
+
+#mensagem {
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.sucesso {
+    color: #38734D;
+}
+
+.erro {
+    color: #A52A2A;
+}
+
+/* LINK PARA O CARRINHO */
+
+#link-carrinho {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background-color: #F7E9E6;
+    color: #3E2A1F;
+    border: 1px solid #DCC6B3;
+    border-radius: 5px;
+    padding: 12px;
+}
+
+#link-carrinho:hover {
+    background-color: #DCC6B3;
+}
+
+/* PRODUTO NÃO ENCONTRADO */
+
+#produto-nao-encontrado {
+    background-color: white;
+    border: 1px solid #DCC6B3;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+}
+
+#produto-nao-encontrado h1 {
+    font-family: Georgia, serif;
+    margin-bottom: 15px;
+}
+
+#produto-nao-encontrado p {
+    margin-bottom: 20px;
+    color: #8C6A53;
+}
+
+#produto-nao-encontrado a {
+    color: #8C6A53;
+}
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #detalhe-produto {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .informacoes-produto {
+        padding: 10px;
+    }
+
+    #imagem-produto {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 0 15px;
+    }
+
+    #nome-produto {
+        font-size: 26px;
+    }
+
+    #preco-produto {
+        font-size: 25px;
+    }
+}
